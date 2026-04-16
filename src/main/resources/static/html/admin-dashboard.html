@@ -76,7 +76,7 @@ async function loadJobs() {
     try {
         const response = await fetch('/api/admin/jobs');
         const jobs = await response.json();
-        
+        const jobs = result.jobs;
         const container = document.getElementById('jobs-container');
         container.innerHTML = '';
         
