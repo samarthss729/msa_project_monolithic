@@ -55,7 +55,9 @@
     <div class="grid-container" id="jobs-container">
         <!-- Jobs will be loaded dynamically -->
     </div>
-
+    <div class="add-job-link">
+        <a href="/html/admin-final-application.html">List Of Final Applications</a>
+    </div>
   <footer class="footer">
            <p>All rights reserved.&copy; 2025 . Job Portal Ltd.</p>
       <p>Contact no.: <a href="tel:+919619359422">+91 9619359422</a> |
@@ -75,8 +77,9 @@
 async function loadJobs() {
     try {
         const response = await fetch('/api/admin/jobs');
-        const jobs = await response.json();
-        const jobs = result.jobs;
+        const result = await response.json();
+const jobs = result.jobs;
+        
         const container = document.getElementById('jobs-container');
         container.innerHTML = '';
         
